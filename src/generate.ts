@@ -202,7 +202,7 @@ const getExtensionFields = (xml: string, messageName: string): Set<string> => {
 };
 
 const readSource = async (source: string) => {
-  if (!source.startsWith("http")) {
+  if (!/^https?:\/\//i.test(source)) {
     console.log("Reading", source);
     return fs.readFileSync(source, "utf8");
   }
